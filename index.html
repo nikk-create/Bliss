@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Nejma 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #f0c060;
+    --soft-gold: #e8b84b;
+    --deep-blue: #04091a;
+    --mid-blue: #08122e;
+    --star-white: #fff8e7;
+    --nebula-purple: #4a1a7a;
+    --nebula-pink: #8b2252;
+    --nebula-teal: #0d4a6e;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--deep-blue);
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--star-white);
+  }
+
+  /* ── CANVAS STARS ── */
+  #starfield {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NEBULA BLOBS ── */
+  .nebula {
+    position: fixed; border-radius: 50%;
+    filter: blur(80px); opacity: .18;
+    pointer-events: none; z-index: 0;
+  }
+  .n1 { width: 600px; height: 500px; background: radial-gradient(var(--nebula-purple), transparent 70%); top: -100px; left: -150px; animation: drift 18s ease-in-out infinite alternate; }
+  .n2 { width: 500px; height: 400px; background: radial-gradient(var(--nebula-pink), transparent 70%); top: 40%; right: -100px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .n3 { width: 400px; height: 350px; background: radial-gradient(var(--nebula-teal), transparent 70%); bottom: -80px; left: 30%; animation: drift 20s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.1); } }
+
+  /* ── SHOOTING STARS ── */
+  .shoot {
+    position: fixed; width: 2px; height: 2px;
+    background: white; border-radius: 50%;
+    box-shadow: 0 0 6px 2px white;
+    pointer-events: none; z-index: 0;
+    animation: shoot linear forwards;
+  }
+  @keyframes shoot {
+    0%   { transform: translate(0,0) scaleX(1); opacity: 1; }
+    100% { transform: translate(600px, 300px) scaleX(60); opacity: 0; }
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 60px 24px 80px;
+  }
+
+  /* ── CONSTELLATION (Taurus) ── */
+  .constellation-wrap {
+    position: relative; width: 320px; height: 220px;
+    margin-bottom: 32px;
+  }
+  .constellation-wrap svg {
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+  .c-line { stroke: rgba(240,192,96,.35); stroke-width: 1; fill: none; }
+  .c-star {
+    fill: var(--gold);
+    filter: drop-shadow(0 0 4px var(--gold));
+    animation: twinkle-c 3s ease-in-out infinite alternate;
+  }
+  .c-star.aldebaran { fill: #ff9966; filter: drop-shadow(0 0 8px #ff9966); }
+  .c-star.pleiades  { fill: #aaddff; filter: drop-shadow(0 0 5px #aaddff); }
+  @keyframes twinkle-c {
+    0%   { opacity: .6; r: 3; }
+    50%  { opacity: 1;  r: 4; }
+    100% { opacity: .8; r: 3; }
+  }
+  .constellation-label {
+    position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif; font-size: .8rem;
+    letter-spacing: .25em; color: rgba(240,192,96,.6); white-space: nowrap;
+  }
+
+  /* ── TITLE ── */
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    color: var(--gold);
+    text-align: center;
+    text-shadow: 0 0 40px rgba(240,192,96,.5);
+    margin-bottom: 8px;
+    animation: fadeDown .8s ease both;
+  }
+  .subtitle {
+    font-style: italic; font-size: 1.1rem;
+    color: rgba(255,248,231,.55); letter-spacing: .08em;
+    margin-bottom: 48px;
+    animation: fadeDown .9s .1s ease both;
+  }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+
+  /* ── LETTER ── */
+  .letter {
+    max-width: 640px; width: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,.04) 0%, rgba(240,192,96,.06) 100%);
+    border: 1px solid rgba(240,192,96,.18);
+    border-radius: 24px;
+    padding: 40px 36px;
+    text-align: center;
+    line-height: 1.85;
+    font-size: 1.05rem;
+    font-weight: 300;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 1s .3s ease both;
+    box-shadow: 0 0 60px rgba(240,192,96,.06), inset 0 0 60px rgba(0,0,0,.2);
+    margin-bottom: 52px;
+  }
+  .letter p { margin-bottom: 20px; color: rgba(255,248,231,.85); }
+  .letter p:last-child { margin-bottom: 0; }
+  .letter em { color: var(--gold); font-style: italic; }
+  .letter strong { color: var(--star-white); font-weight: 400; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+  /* ── QUESTION ── */
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    color: var(--star-white);
+    text-align: center; margin-bottom: 36px;
+    opacity: 0; animation: fadeUp .8s 1.2s ease forwards;
+    text-shadow: 0 0 20px rgba(255,255,255,.15);
+  }
+
+  /* ── BUTTONS ── */
+  .btns {
+    display: flex; gap: 28px; align-items: center; justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .8s 1.5s ease forwards;
+    position: relative;
+  }
+  .btn-yes {
+    padding: 16px 48px;
+    background: linear-gradient(135deg, #c8860a, #f0c060, #c8860a);
+    background-size: 200% 200%;
+    color: #0a0600;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    border: none; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 0 30px rgba(240,192,96,.4), 0 4px 20px rgba(0,0,0,.4);
+    transition: transform .2s, box-shadow .2s, font-size .3s;
+    animation: shimmer 4s linear infinite;
+    position: relative; z-index: 2;
+  }
+  .btn-yes:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 50px rgba(240,192,96,.7), 0 4px 30px rgba(0,0,0,.5);
+  }
+  @keyframes shimmer { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+  .btn-no {
+    padding: 14px 40px;
+    background: transparent;
+    color: rgba(255,248,231,.45);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    border: 1px solid rgba(255,255,255,.15); border-radius: 50px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, transform .2s, opacity .3s, font-size .4s ease;
+    position: relative; z-index: 1;
+  }
+  .btn-no:hover { color: rgba(255,248,231,.3); border-color: rgba(255,255,255,.08); }
+
+  /* YES grows, NO shrinks when NO is hovered */
+  .btns.no-hovered .btn-yes { font-size: 1.8rem; padding: 20px 64px; box-shadow: 0 0 80px rgba(240,192,96,.9); }
+  .btns.no-hovered .btn-no  { font-size: .5rem; opacity: .2; transform: scale(.4); }
+
+  /* ── OVERLAY (yes clicked) ── */
+  #overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(ellipse at center, rgba(240,192,96,.15) 0%, var(--deep-blue) 70%);
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px;
+  }
+  #overlay.show { display: flex; animation: overlayIn .6s ease; }
+  @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+  .overlay-emoji { font-size: 4rem; margin-bottom: 24px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .overlay-text {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 5vw, 2.8rem);
+    color: var(--gold); text-shadow: 0 0 40px rgba(240,192,96,.6);
+    margin-bottom: 12px;
+  }
+  .overlay-sub { font-style: italic; color: rgba(255,248,231,.6); margin-bottom: 36px; font-size: 1.1rem; }
+  .overlay-btn {
+    padding: 16px 52px;
+    background: linear-gradient(135deg, #c8860a, #f0c060);
+    color: #0a0600; font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    border: none; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 0 40px rgba(240,192,96,.5);
+    text-decoration: none; display: inline-block;
+    transition: transform .2s;
+  }
+  .overlay-btn:hover { transform: scale(1.05); }
+
+  /* ── HEARTS PARTICLE ── */
+  .heart-particle {
+    position: fixed; pointer-events: none; z-index: 99;
+    font-size: 1.5rem;
+    animation: floatHeart 2.5s ease-out forwards;
+  }
+  @keyframes floatHeart {
+    0%  { opacity: 1; transform: translateY(0) scale(1); }
+    100%{ opacity: 0; transform: translateY(-200px) scale(.4); }
+  }
+
+  /* ── AUDIO BUTTON ── */
+  #audioBtn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 50;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(8,18,46,.75);
+    border: 1px solid rgba(240,192,96,.35);
+    color: var(--gold); font-size: 1.3rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(240,192,96,.15);
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeUp .8s 2s ease both;
+  }
+  #audioBtn:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(240,192,96,.35); }
+  #audioBtn.playing { border-color: rgba(240,192,96,.7); box-shadow: 0 0 25px rgba(240,192,96,.4); }
+  #audioBtn .ring {
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 1px solid rgba(240,192,96,.3);
+    animation: none;
+  }
+  #audioBtn.playing .ring { animation: pulse-ring 2s ease-out infinite; }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1);   opacity: .8; }
+    100% { transform: scale(1.7); opacity: 0;  }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+<div class="nebula n3"></div>
+
+<div class="page">
+
+  <!-- Constellation Taureau -->
+  <div class="constellation-wrap">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Lines of Taurus -->
+      <line class="c-line" x1="160" y1="110" x2="200" y2="85"/>
+      <line class="c-line" x1="200" y1="85"  x2="240" y2="70"/>
+      <line class="c-line" x1="240" y1="70"  x2="270" y2="55"/>
+      <line class="c-line" x1="270" y1="55"  x2="295" y2="45"/>
+      <line class="c-line" x1="270" y1="55"  x2="290" y2="80"/>
+      <line class="c-line" x1="160" y1="110" x2="120" y2="95"/>
+      <line class="c-line" x1="120" y1="95"  x2="80"  y2="80"/>
+      <line class="c-line" x1="80"  y1="80"  x2="50"  y2="65"/>
+      <line class="c-line" x1="160" y1="110" x2="155" y2="150"/>
+      <line class="c-line" x1="155" y1="150" x2="130" y2="180"/>
+      <line class="c-line" x1="155" y1="150" x2="175" y2="185"/>
+      <!-- Pleiades cluster -->
+      <line class="c-line" x1="50"  y1="65"  x2="35"  y2="45"/>
+      <line class="c-line" x1="35"  y1="45"  x2="22"  y2="35"/>
+      <line class="c-line" x1="35"  y1="45"  x2="48"  y2="28"/>
+      <line class="c-line" x1="35"  y1="45"  x2="18"  y2="55"/>
+
+      <!-- Stars -->
+      <circle class="c-star aldebaran" cx="160" cy="110" r="6" style="animation-delay:.2s"/>
+      <circle class="c-star" cx="200" cy="85"  r="3.5" style="animation-delay:.5s"/>
+      <circle class="c-star" cx="240" cy="70"  r="3"   style="animation-delay:.8s"/>
+      <circle class="c-star" cx="270" cy="55"  r="4"   style="animation-delay:.3s"/>
+      <circle class="c-star" cx="295" cy="45"  r="2.5" style="animation-delay:.9s"/>
+      <circle class="c-star" cx="290" cy="80"  r="2.5" style="animation-delay:.6s"/>
+      <circle class="c-star" cx="120" cy="95"  r="3"   style="animation-delay:.4s"/>
+      <circle class="c-star" cx="80"  cy="80"  r="3.5" style="animation-delay:.7s"/>
+      <circle class="c-star" cx="50"  cy="65"  r="3"   style="animation-delay:1.1s"/>
+      <circle class="c-star" cx="155" cy="150" r="3"   style="animation-delay:.2s"/>
+      <circle class="c-star" cx="130" cy="180" r="2.5" style="animation-delay:.9s"/>
+      <circle class="c-star" cx="175" cy="185" r="2.5" style="animation-delay:.5s"/>
+      <!-- Pleiades -->
+      <circle class="c-star pleiades" cx="35"  cy="45"  r="3"   style="animation-delay:.1s"/>
+      <circle class="c-star pleiades" cx="22"  cy="35"  r="2"   style="animation-delay:.4s"/>
+      <circle class="c-star pleiades" cx="48"  cy="28"  r="2.5" style="animation-delay:.7s"/>
+      <circle class="c-star pleiades" cx="18"  cy="55"  r="2"   style="animation-delay:1s"/>
+
+      <!-- Aldébaran label -->
+      <text x="168" y="125" fill="rgba(255,153,102,.6)" font-size="9" font-family="Cormorant Garamond,serif" font-style="italic">Aldébaran</text>
+      <!-- Pleiades label -->
+      <text x="5" y="22" fill="rgba(170,221,255,.5)" font-size="9" font-family="Cormorant Garamond,serif" font-style="italic">Pléiades</text>
+    </svg>
+    <div class="constellation-label">♉ TAURUS · CONSTELLATION</div>
+  </div>
+
+  <h1 class="title">Nejma</h1>
+  <p class="subtitle">نجمة — Une étoile dans mon ciel</p>
+
+  <div class="letter">
+  <p>
+    Nejma,<br>
+    Je voulais juste te dire que je t'aime...
+    J'ai toujours autant mal quand tu prends tes distances, j'en perds mes repères et je me sens un peu perdu sans toi
+  </p>
+  <p>
+    Tu sais, malgré tout, rien ne change dans mon cœur
+    Tu restes cette évidence douce, celle à qui je pense sans même m’en rendre compte,
+    celle dont je ne peux pas vraiment me passer
+  </p>
+  <p>
+    Même quand on n’est pas parfaitement d’accord,
+    même quand les mots ne sont pas les bons,
+    mon amour pour toi, lui, reste le même… sincère et profond
+  </p>
+  <p>
+    J’aime ce qu’on est, j’aime nous,
+    et je tiens trop à toi pour laisser quoi que ce soit nous éloigner.
+  </p>
+  <p>
+    Alors voilà…
+    et n’oublie pas que je t’aime, tout simplement. 🌙
+  </p>
+</div>
+
+  <p class="question">Est-ce que tu me débloques ?</p>
+
+  <div class="btns" id="btns">
+    <button class="btn-yes" id="btnYes" onclick="handleYes()">✨ Oui</button>
+    <button class="btn-no"  id="btnNo"  
+      onmouseenter="document.getElementById('btns').classList.add('no-hovered')"
+      onmouseleave="document.getElementById('btns').classList.remove('no-hovered')"
+      ontouchstart="document.getElementById('btns').classList.add('no-hovered')"
+      onclick="handleNo(event)">Non...</button>
+  </div>
+
+</div>
+
+<!-- Audio toggle button -->
+<button id="audioBtn" onclick="toggleAudio()" title="Ambiance sonore">
+  <div class="ring"></div>
+  <span id="audioIcon">🔇</span>
+</button>
+
+<!-- Overlay YES -->
+<div id="overlay">
+  <div class="overlay-emoji">🌟💛🌟</div>
+  <p class="overlay-text">Merci, Nejma !</p>
+  <p class="overlay-sub">Tu viens de faire briller mon univers entier.</p>
+  <a class="overlay-btn" id="waLink" href="https://wa.me/2290196150465" target="_blank">
+    📲 Ouvrir WhatsApp
+  </a>
+</div>
+
+<script>
+/* ── STARFIELD ── */
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); buildStars(); });
+
+function buildStars() {
+  stars = [];
+  const n = Math.floor((canvas.width * canvas.height) / 1800);
+  for (let i = 0; i < n; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + .2,
+      o: Math.random() * .6 + .3,
+      speed: Math.random() * .008 + .003,
+      phase: Math.random() * Math.PI * 2,
+      color: ['#fff8e7','#aaddff','#ffd8a8','#d0f0ff'][Math.floor(Math.random()*4)]
+    });
+  }
+}
+buildStars();
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    const opacity = s.o * (.5 + .5 * Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fillStyle = s.color.replace(')', `,${opacity})`).replace('rgb','rgba').replace('#','');
+    // simpler approach:
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = s.color;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+let t = 0;
+function loop() { t++; drawStars(t); requestAnimationFrame(loop); }
+loop();
+
+/* ── SHOOTING STARS ── */
+function launchShoot() {
+  const el = document.createElement('div');
+  el.className = 'shoot';
+  el.style.top  = Math.random() * 60 + '%';
+  el.style.left = Math.random() * 40 + '%';
+  const dur = (Math.random() * 1 + .6).toFixed(2);
+  el.style.animationDuration = dur + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000 + 100);
+}
+setInterval(launchShoot, 3200);
+launchShoot();
+
+/* ══════════════════════════════════════════
+   COSMIC AUDIO ENGINE — Web Audio API only
+   Layers:
+   1. Deep space drone  (sub-bass hum ~55Hz)
+   2. Pad oscillators   (detuned chords, slow LFO)
+   3. Shimmer layer     (high freq filtered noise)
+   4. Star chime pings  (random pentatonic notes)
+   5. Shooting star whoosh (on each shooting star)
+══════════════════════════════════════════ */
+let audioCtx = null;
+let masterGain = null;
+let audioRunning = false;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  masterGain.connect(audioCtx.destination);
+
+  buildDrone();
+  buildPads();
+  buildShimmer();
+  scheduleChimes();
+}
+
+/* 1. Deep drone — sine at 55Hz + 110Hz */
+function buildDrone() {
+  [55, 110, 165].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const g   = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.value = i === 0 ? 0.22 : i === 1 ? 0.10 : 0.05;
+    osc.connect(g); g.connect(masterGain);
+    osc.start();
+  });
+}
+
+/* 2. Slow pad — 3 detuned oscillators forming a dreamy chord */
+function buildPads() {
+  // Minor 9th chord roots: D2, F#2, A2, C#3, E3
+  const notes = [73.42, 92.50, 110.00, 138.59, 164.81];
+  notes.forEach((freq, i) => {
+    const osc  = audioCtx.createOscillator();
+    const lfo  = audioCtx.createOscillator();
+    const lfoG = audioCtx.createGain();
+    const g    = audioCtx.createGain();
+    const filt = audioCtx.createBiquadFilter();
+
+    osc.type = 'sawtooth';
+    osc.frequency.value = freq;
+
+    // LFO slow vibrato
+    lfo.frequency.value = 0.08 + i * 0.03;
+    lfoG.gain.value = freq * 0.004;
+    lfo.connect(lfoG);
+    lfoG.connect(osc.frequency);
+
+    filt.type = 'lowpass';
+    filt.frequency.value = 600 + i * 80;
+    filt.Q.value = 2;
+
+    g.gain.value = 0.04;
+
+    osc.connect(filt); filt.connect(g); g.connect(masterGain);
+    lfo.start(); osc.start();
+
+    // Slow gain swell
+    const now = audioCtx.currentTime;
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(0.04, now + 4 + i * 1.2);
+  });
+}
+
+/* 3. Shimmer — filtered white noise */
+function buildShimmer() {
+  const bufLen = audioCtx.sampleRate * 3;
+  const buf    = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+  const data   = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+
+  const src  = audioCtx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+
+  const bp = audioCtx.createBiquadFilter();
+  bp.type = 'bandpass'; bp.frequency.value = 3800; bp.Q.value = 0.6;
+
+  const hp = audioCtx.createBiquadFilter();
+  hp.type = 'highpass'; hp.frequency.value = 5000;
+
+  const g = audioCtx.createGain();
+  g.gain.value = 0.012;
+
+  // Slow LFO on shimmer gain for breathing feel
+  const lfo  = audioCtx.createOscillator();
+  const lfoG = audioCtx.createGain();
+  lfo.frequency.value = 0.06;
+  lfoG.gain.value = 0.008;
+  lfo.connect(lfoG); lfoG.connect(g.gain);
+  lfo.start();
+
+  src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(masterGain);
+  src.start();
+}
+
+/* 4. Star chimes — random pentatonic pings */
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+
+function chime() {
+  if (!audioRunning) return;
+  const freq  = PENTA[Math.floor(Math.random() * PENTA.length)];
+  const now   = audioCtx.currentTime;
+
+  const osc  = audioCtx.createOscillator();
+  const env  = audioCtx.createGain();
+  const rev  = buildReverb(1.8);
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  env.gain.setValueAtTime(0, now);
+  env.gain.linearRampToValueAtTime(0.18, now + 0.01);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+  osc.connect(env); env.connect(rev); rev.connect(masterGain);
+  osc.start(now); osc.stop(now + 2.5);
+}
+
+function scheduleChimes() {
+  if (!audioRunning) { setTimeout(scheduleChimes, 500); return; }
+  chime();
+  setTimeout(scheduleChimes, 1800 + Math.random() * 3500);
+}
+
+/* Simple convolution reverb */
+function buildReverb(duration) {
+  const len  = audioCtx.sampleRate * duration;
+  const buf  = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2);
+  }
+  const conv = audioCtx.createConvolver();
+  conv.buffer = buf;
+  const g = audioCtx.createGain(); g.gain.value = 0.35;
+  conv.connect(g);
+  return g;
+}
+
+/* 5. Whoosh on shooting star */
+function playWhoosh() {
+  if (!audioRunning || !audioCtx) return;
+  const bufLen = audioCtx.sampleRate * 1.2;
+  const buf    = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+  const data   = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+
+  const bp = audioCtx.createBiquadFilter();
+  bp.type = 'bandpass'; bp.frequency.value = 1200; bp.Q.value = 0.4;
+  bp.frequency.linearRampToValueAtTime(4000, audioCtx.currentTime + 1.2);
+
+  const env = audioCtx.createGain();
+  env.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  env.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+
+  src.connect(bp); bp.connect(env); env.connect(masterGain);
+  src.start(); src.stop(audioCtx.currentTime + 1.3);
+}
+
+/* Toggle */
+function toggleAudio() {
+  initAudio();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  audioRunning = !audioRunning;
+  const btn  = document.getElementById('audioBtn');
+  const icon = document.getElementById('audioIcon');
+
+  if (audioRunning) {
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(1, audioCtx.currentTime + 2);
+    btn.classList.add('playing');
+    icon.textContent = '🔊';
+  } else {
+    masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
+    btn.classList.remove('playing');
+    icon.textContent = '🔇';
+  }
+}
+
+/* Hook whoosh into shooting star launcher */
+const _origLaunch = launchShoot;
+launchShoot = function() { _origLaunch(); playWhoosh(); };
+
+function handleNo(e) {
+  e.preventDefault();
+  const btns = document.getElementById('btns');
+  btns.classList.add('no-hovered');
+  // Ensure it stays "no-hovered" so YES keeps growing
+  setTimeout(() => btns.classList.remove('no-hovered'), 4000);
+}
+
+/* ── YES BUTTON ── */
+function handleYes() {
+  spawnHearts();
+  setTimeout(() => {
+    document.getElementById('overlay').classList.add('show');
+  }, 400);
+}
+
+function spawnHearts() {
+  const btn = document.getElementById('btnYes');
+  const rect = btn.getBoundingClientRect();
+  const emojis = ['💛','✨','🌟','💫','🌙','♉'];
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-particle';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = (rect.left + Math.random() * rect.width) + 'px';
+      h.style.top  = (rect.top  + Math.random() * rect.height) + 'px';
+      h.style.animationDuration = (Math.random()*1+1.5).toFixed(2)+'s';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 3000);
+    }, i * 60);
+  }
+}
+</script>
+</body>
+</html>
